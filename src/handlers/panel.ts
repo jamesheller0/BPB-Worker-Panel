@@ -177,7 +177,8 @@ async function updatePanelSettings(request: Request, env: Env): Promise<Response
             return respond(false, HttpStatus.UNAUTHORIZED, 'Unauthorized or expired session.');
         }
 
-        const newSettings: PanelSettings = await request.json();
+        let newSettings: PanelSettings = await request.json();
+        newSettings.useWarp = newSettings.useWarp ?? false;
         const errors = validateSettings(newSettings);
         if (errors) return respond(false, HttpStatus.BAD_REQUEST, 'Validation Error', errors);
 

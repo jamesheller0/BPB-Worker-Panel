@@ -119,7 +119,9 @@ export interface SharedSettings extends
         | 'panelVersion'
     > { }
 
-export interface PanelSettings extends KvSettings, MainSettings { };
+export interface PanelSettings extends KvSettings, MainSettings {
+    useWarp?: boolean;
+};
 export interface ReqSettings {
     httpPorts: number[];
     httpsPorts: number[];

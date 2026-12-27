@@ -114,7 +114,8 @@ export async function buildScript(upgradePanel: boolean, settings?: MainSettings
         prefixes: settings.prefixes,
         fallback: settings.fallback,
         dohUrl: settings.dohUrl,
-        mainDomain
+        mainDomain,
+        useWarp: settings.useWarp ?? false
     };
 
     const embededContents = {
